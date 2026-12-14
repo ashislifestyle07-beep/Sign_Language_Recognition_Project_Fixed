@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Recognition History — SignAI{% endblock %}
+{% block content %}
+<section class="container history-page">
+    <div class="studio-heading"><div><div class="eyebrow">YOUR ACTIVITY / ARCHIVE</div><h1>Recognition <span class="gradient-text">history.</span></h1><p>A clear record of the gestures recognized by your local SignAI application.</p></div><button class="button button-outline" id="clearHistory">⌫ Clear history</button></div>
+    <div class="history-metrics">
+        <div class="history-metric"><span>TOTAL PREDICTIONS</span><strong id="totalPredictions">0</strong><small>Saved recognition events</small></div>
+        <div class="history-metric"><span>UNIQUE LABELS</span><strong id="uniqueWords">0</strong><small>Different gestures recognized</small></div>
+        <div class="history-metric"><span>AVERAGE CONFIDENCE</span><strong id="averageConfidence">0%</strong><small>Across saved predictions</small></div>
+    </div>
+    <section class="panel history-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">LOCAL ACTIVITY LOG</span><h2>Recent recognitions</h2></div><span class="record-count" id="recordCount">0 RECORDS</span></div>
+        <div class="table-scroll"><table><thead><tr><th>#</th><th>GESTURE LABEL</th><th>CONFIDENCE</th><th>DATE & TIME</th><th>STATUS</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">⌁</div><h3>No recognitions yet</h3><p>Your saved predictions will appear here after you use the recognition studio.</p><a class="button button-primary" href="/recognition">Open recognition <span>↗</span></a></div>
+    </section>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+async function refreshHistory() {
+    const response = await fetch('/api/history');
+    const records = await response.json();
+    const body = document.getElementById('historyTable');
+    body.innerHTML = '';
+    document.getElementById('totalPredictions').textContent = records.length;
+    document.getElementById('recordCount').textContent = records.length + ' RECORDS';
+    document.getElementById('uniqueWords').textContent = new Set(records.map(r => r.word)).size;
+    const avg = records.length ? records.reduce((s, r) => s + Number(r.confidence), 0) / records.length : 0;
+    document.getElementById('averageConfidence').textContent = avg.toFixed(1) + '%';
+    document.getElementById('emptyState').hidden = records.length !== 0;
+    records.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        [String(i + 1), r.word, Number(r.confidence).toFixed(1) + '%', r.time, 'Recognized'].forEach((value, index) => {
+            const td = document.createElement('td');
+            if (index === 1) { const b = document.createElement('strong'); b.textContent = value; td.appendChild(b); }
+            else if (index === 4) { const s = document.createElement('span'); s.className = 'table-status'; s.textContent = '● ' + value; td.appendChild(s); }
+            else td.textContent = value;
+            tr.appendChild(td);
+        });
+        body.appendChild(tr);
+    });
+}
+document.getElementById('clearHistory').addEventListener('click', async () => {
+    if (!confirm('Clear all saved recognition history?')) return;
+    await fetch('/api/clear-history', {method: 'POST'});
+    refreshHistory();
+});
+refreshHistory();
+</script>
+{% endblock %}

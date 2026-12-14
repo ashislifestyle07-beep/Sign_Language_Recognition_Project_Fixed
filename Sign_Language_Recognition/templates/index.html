@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}SignAI — Breaking Barriers Through Technology{% endblock %}
+{% block content %}
+<section class="hero container">
+    <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> INTELLIGENT GESTURE RECOGNITION</div>
+        <h1>Breaking barriers.<br><span class="gradient-text">Connecting hands.</span></h1>
+        <p class="hero-description">A smarter way to explore sign language recognition. SignAI uses computer vision and deep learning to turn supported hand movements into meaningful words.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="/recognition">Explore live recognition <span>↗</span></a>
+            <a class="button button-quiet" href="/about">Discover the technology <span>→</span></a>
+        </div>
+        <div class="hero-proof">
+            <div class="proof-item"><strong>01</strong><span>Capture hand<br>movements</span></div>
+            <div class="proof-divider"></div>
+            <div class="proof-item"><strong>02</strong><span>Analyze with<br>AI</span></div>
+            <div class="proof-divider"></div>
+            <div class="proof-item"><strong>03</strong><span>Recognize<br>gestures</span></div>
+        </div>
+    </div>
+    <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="art-glow"></div>
+        <div class="gesture-window">
+            <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>GESTURE LAB / 001</span><span class="live-pill"><b></b> AI CONCEPT</span></div>
+            <div class="hand-art-wrap">
+                <div class="hand-halo"></div>
+                <div class="hand-art">✋</div>
+                <span class="landmark landmark-1"></span><span class="landmark landmark-2"></span><span class="landmark landmark-3"></span><span class="landmark landmark-4"></span>
+                <span class="landmark-line line-1"></span><span class="landmark-line line-2"></span>
+            </div>
+            <div class="recognition-preview">
+                <div><span class="micro-label">SAMPLE OUTPUT</span><strong>Hello <span class="check-mark">✓</span></strong></div>
+                <div class="preview-score"><strong>96%</strong><span>illustrative</span></div>
+            </div>
+            <div class="preview-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="float-chip chip-top"><span class="chip-icon">✦</span><span><b>Computer vision</b><small>Landmark tracking</small></span></div>
+        <div class="float-chip chip-bottom"><span class="chip-icon chip-blue">⌁</span><span><b>Sequence model</b><small>LSTM · 30 frames</small></span></div>
+    </div>
+</section>
+
+<section class="section-block container">
+    <div class="section-heading"><div class="eyebrow">BUILT FOR CLEARER CONNECTION</div><h2>Intelligence behind<br><span class="gradient-text">every movement.</span></h2><p>From the camera to the prediction, each stage works together in one simple experience.</p></div>
+    <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon violet">◉</div><span class="card-index">01 / INPUT</span><h3>Live camera capture</h3><p>Use your webcam to capture hand movements directly in the browser.</p><a href="/recognition">Open recognition <span>↗</span></a></article>
+        <article class="feature-card"><div class="feature-icon blue">⌗</div><span class="card-index">02 / VISION</span><h3>Hand landmark detection</h3><p>MediaPipe extracts 21 hand landmarks to describe hand position and movement.</p><a href="/about">How it works <span>↗</span></a></article>
+        <article class="feature-card"><div class="feature-icon pink">⌁</div><span class="card-index">03 / INTELLIGENCE</span><h3>Temporal AI analysis</h3><p>An LSTM model learns patterns across a sequence of frames to classify gestures.</p><a href="/about">Explore the stack <span>↗</span></a></article>
+    </div>
+</section>
+
+<section class="wide-cta container"><div><div class="eyebrow">YOUR NEXT STEP</div><h2>Give your gestures<br><span class="gradient-text">a new voice.</span></h2><p>Open the recognition studio and try your trained gesture vocabulary.</p></div><a class="button button-primary" href="/recognition">Launch recognition <span>↗</span></a><div class="cta-decoration">✳</div></section>
+{% endblock %}

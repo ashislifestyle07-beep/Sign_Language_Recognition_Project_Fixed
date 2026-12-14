@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}About SignAI — Project & Technology{% endblock %}
+{% block content %}
+<section class="page-hero container">
+    <div class="eyebrow">ABOUT THE PROJECT</div>
+    <h1>Technology that listens<br><span class="gradient-text">with its eyes.</span></h1>
+    <p>SignAI is a learning prototype exploring how computer vision and temporal deep learning can recognize a limited vocabulary of hand gestures.</p>
+</section>
+<section class="container about-intro">
+    <div class="about-feature-visual"><div class="visual-ring"></div><div class="visual-hand">✋</div><div class="visual-caption"><span class="live-dot"></span> LANDMARK-BASED INPUT</div></div>
+    <div class="about-copy"><div class="eyebrow">01 / THE IDEA</div><h2>Turning motion<br>into <span class="gradient-text">meaning.</span></h2><p>The application captures frames from a webcam, detects one hand, and extracts 21 landmarks (x, y, z coordinates). A sequence of 30 frames is passed to a trained LSTM classifier, which predicts one of the gesture labels learned from your dataset.</p><p class="muted-copy">This is a limited-vocabulary prototype for learning and demonstration. It does not translate every sign language or replace a qualified interpreter.</p><a class="text-link" href="/recognition">Try the recognition studio <span>↗</span></a></div>
+</section>
+<section class="section-block container">
+    <div class="section-heading align-left"><div class="eyebrow">02 / THE WORKFLOW</div><h2>Four steps. One<br><span class="gradient-text">intelligent flow.</span></h2></div>
+    <div class="workflow-grid">
+        <div class="workflow-step"><span class="step-number">01</span><div class="step-symbol">◉</div><h3>Capture</h3><p>The webcam provides a live stream of hand movements.</p></div>
+        <div class="workflow-step"><span class="step-number">02</span><div class="step-symbol">⌗</div><h3>Extract</h3><p>MediaPipe finds 21 hand landmarks in each frame.</p></div>
+        <div class="workflow-step"><span class="step-number">03</span><div class="step-symbol">⌁</div><h3>Understand</h3><p>The LSTM model analyzes a 30-frame landmark sequence.</p></div>
+        <div class="workflow-step"><span class="step-number">04</span><div class="step-symbol">✦</div><h3>Predict</h3><p>The application displays the predicted trained label and confidence.</p></div>
+    </div>
+</section>
+<section class="section-block tech-section"><div class="container"><div class="section-heading"><div class="eyebrow">03 / TECHNOLOGY STACK</div><h2>Made with tools<br><span class="gradient-text">built to create.</span></h2><p>A practical combination of computer vision, deep learning and web development.</p></div>
+    <div class="tech-grid">
+        <div class="tech-tile"><b>Py</b><div><h3>Python</h3><p>Core application logic</p></div></div>
+        <div class="tech-tile"><b>Fl</b><div><h3>Flask</h3><p>Web application backend</p></div></div>
+        <div class="tech-tile"><b>Mp</b><div><h3>MediaPipe</h3><p>Hand landmark extraction</p></div></div>
+        <div class="tech-tile"><b>Cv</b><div><h3>OpenCV</h3><p>Camera frame processing</p></div></div>
+        <div class="tech-tile"><b>Tf</b><div><h3>TensorFlow / Keras</h3><p>Model training and inference</p></div></div>
+        <div class="tech-tile"><b>Ls</b><div><h3>LSTM</h3><p>Temporal sequence learning</p></div></div>
+    </div>
+</div></section>
+<section class="container bottom-cta"><div><h2>Ready to see it<br><span class="gradient-text">in action?</span></h2><p>Open the live recognition page to test your trained gestures.</p></div><a class="button button-primary" href="/recognition">Open recognition <span>↗</span></a></section>
+{% endblock %}

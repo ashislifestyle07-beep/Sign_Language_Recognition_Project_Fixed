@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Recognition Studio — SignAI{% endblock %}
+{% block content %}
+<section class="container studio-page">
+    <div class="studio-heading"><div><div class="eyebrow">SIGNAL LAB / LIVE STUDIO</div><h1>Gesture <span class="gradient-text">recognition.</span></h1><p>Position your hand in view, then perform one of the gestures used to train your model.</p></div><div class="system-status" id="modelStatus"><i></i><span>Checking AI model…</span></div></div>
+    <div class="studio-grid">
+        <section class="panel camera-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">INPUT SOURCE</span><h2>Camera feed</h2></div><span class="camera-tag"><i></i> LIVE CAMERA</span></div>
+            <div class="camera-stage" id="cameraStage">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="landmarkOverlay" class="landmark-overlay"></canvas>
+                <canvas id="captureCanvas" hidden></canvas>
+                <div class="camera-placeholder" id="cameraPlaceholder"><div class="placeholder-icon">✋</div><strong>Your camera preview</strong><span>Start the camera to begin hand tracking</span></div>
+                <div class="camera-frame frame-tl"></div><div class="camera-frame frame-tr"></div><div class="camera-frame frame-bl"></div><div class="camera-frame frame-br"></div>
+                <div class="camera-overlay-label">SIGNAL LAB <span>● REC</span></div>
+            </div>
+            <div class="camera-actions"><button class="button button-primary" id="startCamera">Start camera <span>↗</span></button><button class="button button-outline" id="stopCamera" disabled>Stop camera</button></div>
+            <p class="camera-note" id="cameraStatus">Camera permission is requested only when you press Start camera.</p>
+        </section>
+        <section class="panel output-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">MODEL OUTPUT</span><h2>Prediction</h2></div><span class="ai-mark">✳ AI</span></div>
+            <div class="prediction-card"><span class="micro-label">RECOGNIZED GESTURE</span><div class="prediction-word" id="recognizedWord">—</div><p id="predictionMessage">Waiting for camera input.</p><div class="prediction-status" id="predictionStatus">READY WHEN YOU ARE</div></div>
+            <div class="metric-block"><div class="metric-heading"><span>Prediction confidence</span><strong id="confidenceValue">0%</strong></div><div class="meter"><span id="confidenceBar"></span></div></div>
+            <div class="metric-block"><div class="metric-heading"><span>Sequence collected</span><strong id="sequenceValue">0 / 30</strong></div><div class="meter meter-blue"><span id="sequenceBar"></span></div></div>
+            <div class="model-info"><span>MODEL ARCHITECTURE</span><strong>MediaPipe <b>→</b> LSTM <b>→</b> Softmax</strong></div>
+        </section>
+    </div>
+    <div class="studio-tip"><span>✦</span><div><strong>For best results</strong><p>Keep one hand fully visible, use steady lighting, and perform gestures included in your training dataset.</p></div></div>
+    <div class="model-warning" id="modelWarning" hidden><strong>Model not trained yet</strong><p>The interface is ready, but predictions need a trained model. Read the README file and run <code>collect_data.py</code>, then <code>train_model.py</code>.</p></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/recognition.js') }}"></script>{% endblock %}
